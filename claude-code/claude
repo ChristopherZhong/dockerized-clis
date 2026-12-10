@@ -43,7 +43,6 @@ for var in ANTHROPIC_API_KEY CLAUDE_CODE_OAUTH_TOKEN; do
 done
 
 exec docker \
-	--context default \
 	run \
 		--interactive \
 		"${tty_args[@]}" \
@@ -54,6 +53,5 @@ exec docker \
 		--volume "${HOME}/.claude:/home/agent/.claude" \
 		"${gitconfig_mount[@]}" \
 		--volume "${PWD}:/workspace" \
-		--workdir /workspace \
 	claude-code \
 	"$@"
