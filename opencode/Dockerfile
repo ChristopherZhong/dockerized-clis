@@ -1,13 +1,11 @@
 # renovate: datasource=npm depName=@opencode/cli
 ARG OPENCODE_VERSION=2.5.1
 
-FROM node:24-bookworm-slim
+FROM node:24-alpine
 
 ARG OPENCODE_VERSION
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl git ripgrep \
-    && rm -rf /var/lib/apt/lists/*
+RUN apk add --no-cache bash ca-certificates curl git ripgrep
 
 RUN npm install -g --allow-scripts=@opencode/cli "@opencode/cli@${OPENCODE_VERSION}"
 
