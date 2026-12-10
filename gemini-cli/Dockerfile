@@ -1,13 +1,11 @@
 # renovate: datasource=npm depName=@google/gemini-cli
 ARG GEMINI_VERSION=0.73.0
 
-FROM node:24-bookworm-slim
+FROM node:24-alpine
 
 ARG GEMINI_VERSION
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl git ripgrep \
-    && rm -rf /var/lib/apt/lists/*
+RUN apk add --no-cache bash ca-certificates curl git ripgrep
 
 RUN npm install -g "@google/gemini-cli@${GEMINI_VERSION}"
 
