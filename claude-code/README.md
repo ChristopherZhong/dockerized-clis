@@ -21,7 +21,8 @@ On this machine without a local Docker daemon:
 
 ## Run
 
-Bash — [claude](./claude):
+<details name="claude-shell" open>
+<summary><b>Bash</b></summary>
 
 ```shell
 claude <command>
@@ -31,11 +32,16 @@ claude
 claude -p "Explain this repository"
 ```
 
-CMD — [claude.cmd](./claude.cmd):
+</details>
+
+<details name="claude-shell">
+<summary><b>CMD</b></summary>
 
 ```cmd
 claude.cmd <command>
 ```
+
+</details>
 
 ## Config, state, and auth
 
