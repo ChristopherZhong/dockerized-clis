@@ -14,7 +14,6 @@ docker ^
 		--interactive ^
 		--rm ^
 		--tty ^
-		--env HOME=/home/node ^
 		--env COPILOT_GITHUB_TOKEN ^
 		--env GH_TOKEN ^
 		--env GITHUB_TOKEN ^
