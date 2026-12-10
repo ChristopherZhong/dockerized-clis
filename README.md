@@ -44,7 +44,7 @@ Markdown conversion; new agentic CLIs follow it:
   proposes version bumps). Bash/CMD examples in READMEs use exclusive
   `<details>` tabs (shared `name` per pair, Bash open by default) — the
   one-variant-visible grouping GitHub's Markdown sanitizer allows.
-- **Wrapper**: `docker --context default run --interactive --rm`, `--tty` only
+- **Wrapper**: `docker run --interactive --rm`, `--tty` only
   when stdin is a TTY (piped/headless runs work), `--user $(id -u):$(id -g)`
   so files written to the workspace are owned by you, not root; workspace at
   `/workspace`; secrets passed by env-var *name* only when set (never as
@@ -154,8 +154,8 @@ directory in the same PR that adds it.
 
 - **`docker: command not found` (WSL)**: use Docker Desktop interop or the
   `wslc.exe` equivalents above (`C:\Program Files\WSL\wslc.exe`).
-- **`--context default` errors**: wrappers use the `default` context like the
-  legacy dirs; adjust if your Docker context differs (`docker context ls`).
+- **Wrong daemon/context**: new wrappers respect your current Docker context
+  (`docker context ls`); legacy wrappers pin `--context default`.
 - **Git "dubious ownership"** inside containers: v2 wrappers run as your host
   UID, which avoids it; if it appears, `git config --global --add safe.directory /workspace`
   in the project, or check the `--user` mapping.
