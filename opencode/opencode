@@ -1,6 +1,31 @@
 #!/usr/bin/env bash
 
-mkdir -p "${HOME}/.config/opencode" "${HOME}/.local/share/opencode"
+set -e
+
+if [ -z "${HOME:-}" ]; then
+	echo "error: HOME is not set; cannot locate host config to mount" >&2
+	exit 1
+fi
+
+# Preflight mount sources: fail loudly here rather than letting Docker
+# silently create root-owned directories at missing source paths.
+for dir in "${HOME}/.config/opencode" "${HOME}/.local/share/opencode"; do
+	mkdir -p "$dir" || { echo "error: cannot create mount source directory: $dir" >&2; exit 1; }
+	if [ ! -d "$dir" ]; then
+		echo "error: mount source is not a directory: $dir" >&2
+		exit 1
+	fi
+done
+
+gitconfig_mount=()
+if [ -e "${HOME}/.gitconfig" ] && [ ! -f "${HOME}/.gitconfig" ]; then
+	echo "error: ${HOME}/.gitconfig exists but is not a file" >&2
+	exit 1
+fi
+if [ ! -f "${HOME}/.gitconfig" ]; then
+	touch "${HOME}/.gitconfig" || { echo "error: cannot create ${HOME}/.gitconfig" >&2; exit 1; }
+fi
+gitconfig_mount=(--volume "${HOME}/.gitconfig:/home/node/.gitconfig:ro")
 
 tty_args=()
 if [ -t 0 ]; then
@@ -20,6 +45,7 @@ exec docker \
 		--add-host host.docker.internal:host-gateway \
 		--volume "${HOME}/.config/opencode:/home/node/.config/opencode" \
 		--volume "${HOME}/.local/share/opencode:/home/node/.local/share/opencode" \
+		"${gitconfig_mount[@]}" \
 		--volume "${PWD}:/workspace" \
 		--workdir /workspace \
 	opencode \

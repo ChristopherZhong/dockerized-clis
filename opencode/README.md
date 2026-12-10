@@ -63,6 +63,7 @@ docker --context default run --interactive --rm --tty \
 |---|---|---|
 | `~/.config/opencode` | `/home/node/.config/opencode` | `opencode.json` (providers, MCP, permissions) |
 | `~/.local/share/opencode` | `/home/node/.local/share/opencode` | `auth.json` (provider logins), session DB, snapshots/logs |
+| `~/.gitconfig` (read-only) | `/home/node/.gitconfig` | git identity (`user.name`/`email`), `safe.directory` — wrapper creates an empty host file if missing and stops with an error if the path is not a file |
 | `$PWD` | `/workspace` | your project |
 
 The whole data dir is mounted (hybrid auth), so the container agent can read
@@ -84,6 +85,10 @@ not rewrite your config.
 ## Notes
 
 - Runs as your host UID/GID; `HOME=/home/node` is fixed in the wrapper.
+  Wrappers preflight mount sources and stop with a clear error (rather than
+  letting Docker create root-owned directories) if config dirs cannot be
+  created or `.gitconfig` is the wrong type; no `VOLUME` is declared, so
+  unwrapped runs need the same mounts shown above.
 - `--tty` is added only when stdin is a TTY, so piped/one-shot runs work.
 - `.cmd` wrapper cannot be exercised by Linux CI; verify it manually on Windows.
 - Project toolchains beyond Node (from the base image) are not included;
