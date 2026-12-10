@@ -91,7 +91,7 @@ unknown yet, branch first.
 | Cline | [cline-cli](./cline-cli) | own Dockerfile (npm `cline`) | `cline`, `cline.cmd` | `~/.cline`, `~/.gitconfig` (ro) | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `CLINE_API_KEY` | `cline auth` | Available |
 | Pi | [pi-cli](./pi-cli) | own Dockerfile (npm `@earendil-works/pi-coding-agent`) | `pi`, `pi.cmd` | `~/.pi/agent`, `~/.gitconfig` (ro) | provider keys | `/login` | Available |
 | Crush | [crush-cli](./crush-cli) | own Dockerfile (Go binary) | `crush`, `crush.cmd` | `~/.config/crush`, `~/.local/share/crush`, `~/.gitconfig` (ro) | provider keys | in-TUI prompt / env | Available |
-| DeepSeek Harness | [deepseek-harness](./deepseek-harness) | own Dockerfile (npm `@deepseek-ai/dsh`, Node 24) | `dsh`, `dsh.cmd` | `~/.dsh` | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | Web UI / headless profile | Planned |
+| DeepSeek Harness | [deepseek-harness](./deepseek-harness) | own Dockerfile (npm `@deepseek-ai/dsh`, Node 24) | `dsh`, `dsh.cmd` | `~/.dsh`, `~/.gitconfig` (ro) | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | Web UI / headless profile | Available |
 | Oh My Pi | [oh-my-pi](./oh-my-pi) | own Dockerfile (standalone binary, SHA-verified) | `omp`, `omp.cmd` | `~/.omp/agent` | provider keys / OAuth tokens | first-run setup, `/login` | Planned |
 | Grok Build | [grok-cli](./grok-cli) | own Dockerfile (x.ai installer, glibc) | `grok`, `grok.cmd` | `~/.grok` | `XAI_API_KEY` | `grok login --device-auth` | Planned |
 | Muse Code | [muse-code](./muse-code) | own Dockerfile (Meta installer/binary) | `muse`, `muse.cmd` | `~/.config/muse` | `META_API_KEY` | browser sign-in or API key | Planned |
