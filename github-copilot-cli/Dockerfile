@@ -8,13 +8,12 @@ FROM base AS build
 # renovate: datasource=npm depName=@github/copilot
 ARG COPILOT_VERSION=1.0.124
 
-RUN apk add --no-cache bash ca-certificates curl
+RUN apk add --no-cache ca-certificates
 
 # @github/copilot's postinstall selects the platform binary; it must be
-# allowed to run (npm_config_ignore_scripts=false, --allow-scripts).
+# allowed to run (--allow-scripts).
 # Install to a prefix so the runtime stage copies only the CLI.
-RUN npm_config_ignore_scripts=false \
-    npm install -g --prefix /opt/copilot --allow-scripts=@github/copilot "@github/copilot@${COPILOT_VERSION}"
+RUN npm install -g --prefix /opt/copilot --allow-scripts=@github/copilot "@github/copilot@${COPILOT_VERSION}"
 
 FROM base
 

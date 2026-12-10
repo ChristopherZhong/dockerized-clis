@@ -45,7 +45,6 @@ for var in COPILOT_GITHUB_TOKEN GH_TOKEN GITHUB_TOKEN; do
 done
 
 exec docker \
-	--context default \
 	run \
 		--interactive \
 		"${tty_args[@]}" \
@@ -56,6 +55,5 @@ exec docker \
 		--volume "${HOME}/.copilot:/home/node/.copilot" \
 		"${gitconfig_mount[@]}" \
 		--volume "${PWD}:/workspace" \
-		--workdir /workspace \
 	github-copilot-cli \
 	"$@"
