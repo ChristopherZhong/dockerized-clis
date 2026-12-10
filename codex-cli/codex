@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+
+mkdir -p "${HOME}/.codex"
+
+tty_args=()
+if [ -t 0 ]; then
+	tty_args=(--tty)
+fi
+
+env_args=(
+	--env HOME=/home/node
+	--env TERM="${TERM:-xterm-256color}"
+	--env COLORTERM="${COLORTERM:-truecolor}"
+)
+for var in OPENAI_API_KEY; do
+	if [ -n "${!var:-}" ]; then
+		env_args+=(--env "$var")
+	fi
+done
+
+exec docker \
+	--context default \
+	run \
+		--interactive \
+		"${tty_args[@]}" \
+		--rm \
+		--user "$(id -u):$(id -g)" \
+		"${env_args[@]}" \
+		--add-host host.docker.internal:host-gateway \
+		--volume "${HOME}/.codex:/home/node/.codex" \
+		--volume "${PWD}:/workspace" \
+		--workdir /workspace \
+	codex-cli \
+	"$@"
