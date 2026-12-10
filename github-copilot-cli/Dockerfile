@@ -1,7 +1,9 @@
 # renovate: datasource=docker depName=docker.io/library/node
-ARG NODE_VERSION=24.24-alpine3.24
+ARG NODE_VERSION=24.24.0
 
-FROM node:${NODE_VERSION} AS build
+FROM node:${NODE_VERSION}-alpine AS base
+
+FROM base AS build
 
 # renovate: datasource=npm depName=@github/copilot
 ARG COPILOT_VERSION=1.0.124
@@ -14,7 +16,7 @@ RUN apk add --no-cache bash ca-certificates curl
 RUN npm_config_ignore_scripts=false \
     npm install -g --prefix /opt/copilot --allow-scripts=@github/copilot "@github/copilot@${COPILOT_VERSION}"
 
-FROM node:${NODE_VERSION}
+FROM base
 
 RUN apk add --no-cache bash ca-certificates curl git ripgrep
 
