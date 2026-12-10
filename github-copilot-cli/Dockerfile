@@ -1,13 +1,11 @@
 # renovate: datasource=npm depName=@github/copilot
 ARG COPILOT_VERSION=1.0.124
 
-FROM node:24-bookworm-slim
+FROM node:24-alpine
 
 ARG COPILOT_VERSION
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl git ripgrep \
-    && rm -rf /var/lib/apt/lists/*
+RUN apk add --no-cache bash ca-certificates curl git ripgrep
 
 # @github/copilot's postinstall selects the platform binary; it must be
 # allowed to run (npm_config_ignore_scripts=false, --allow-scripts).
