@@ -6,7 +6,8 @@ https://aws.amazon.com/cli/
 
 Run the AWS CLI with the following command.
 
-Bash:
+<details name="aws-shell" open>
+<summary><b>Bash</b></summary>
 
 ```bash
 docker \
@@ -21,7 +22,10 @@ docker \
 	"$@"
 ```
 
-CMD:
+</details>
+
+<details name="aws-shell">
+<summary><b>CMD</b></summary>
 
 ```cmd
 @docker ^
@@ -35,6 +39,8 @@ CMD:
     amazon/aws-cli ^
     %*
 ```
+
+</details>
 
 Or use the [aws](./aws) or [aws.cmd](./aws.cmd) script.
 

@@ -6,7 +6,8 @@ https://nodejs.org/
 
 Run Node with the following command.
 
-Bash:
+<details name="node-shell" open>
+<summary><b>Bash</b></summary>
 
 ```bash
 docker \
@@ -21,7 +22,10 @@ docker \
 	node "$@"
 ```
 
-CMD:
+</details>
+
+<details name="node-shell">
+<summary><b>CMD</b></summary>
 
 ```cmd
 @docker ^
@@ -36,6 +40,8 @@ CMD:
     node %*
 ```
 
+</details>
+
 Or use the [node](./node) or [node.cmd](./node.cmd) script.
 
 ```shell
@@ -46,7 +52,8 @@ node <command>
 
 Run npm with the following command.
 
-Bash:
+<details name="npm-shell" open>
+<summary><b>Bash</b></summary>
 
 ```bash
 docker \
@@ -61,7 +68,10 @@ docker \
 	npm "$@"
 ```
 
-CMD:
+</details>
+
+<details name="npm-shell">
+<summary><b>CMD</b></summary>
 
 ```cmd
 @docker ^
@@ -75,6 +85,8 @@ CMD:
     node ^
     npm %*
 ```
+
+</details>
 
 Or use the [npm](./npm) or [npm.cmd](./npm.cmd) script.
 

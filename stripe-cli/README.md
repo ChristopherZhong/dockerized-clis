@@ -6,7 +6,8 @@ https://github.com/stripe/stripe-cli
 
 Run the Stripe CLI with the following command.
 
-Bash:
+<details name="stripe-shell" open>
+<summary><b>Bash</b></summary>
 
 ```bash
 docker \
@@ -22,7 +23,10 @@ docker \
 	"$@"
 ```
 
-CMD:
+</details>
+
+<details name="stripe-shell">
+<summary><b>CMD</b></summary>
 
 ```cmd
 @ECHO OFF
@@ -39,6 +43,8 @@ docker ^
     stripe/stripe-cli ^
     %*
 ```
+
+</details>
 
 Or use the [stripe](./stripe) or [stripe.cmd](./stripe.cmd) script.
 

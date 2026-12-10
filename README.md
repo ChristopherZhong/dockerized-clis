@@ -36,7 +36,9 @@ Markdown conversion; new agentic CLIs follow it:
   `ARG <CLI>_VERSION`; Debian/Node slim base plus `git`, `bash`, `ripgrep`,
   `curl`, `ca-certificates` (agents shell out); unprivileged `agent` user;
   CLI self-updaters disabled where supported — update by rebuilding (Renovate
-  proposes version bumps).
+  proposes version bumps). Bash/CMD examples in READMEs use exclusive
+  `<details>` tabs (shared `name` per pair, Bash open by default) — the
+  one-variant-visible grouping GitHub's Markdown sanitizer allows.
 - **Wrapper**: `docker --context default run --interactive --rm`, `--tty` only
   when stdin is a TTY (piped/headless runs work), `--user $(id -u):$(id -g)`
   so files written to the workspace are owned by you, not root; workspace at
