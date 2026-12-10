@@ -77,7 +77,7 @@ unknown yet, branch first.
 | Mermaid CLI | [mermaid-cli](./mermaid-cli) | upstream `minlag/mermaid-cli` | `mmdc` | none (`$PWD` → `/data`) | — | — | Legacy |
 | Node.js / npm | [nodejs](./nodejs) | upstream `node` image | `node`, `npm` (+`.cmd`) | none (`$PWD` → `/node`, `/npm`) | — | — | Legacy |
 | Stripe CLI | [stripe-cli](./stripe-cli) | upstream `stripe/stripe-cli` | `stripe`, `stripe.cmd` | `~/.config/stripe` → `/root/.config/stripe` | Stripe keys in config | `stripe login` | Legacy |
-| OpenCode | [opencode](./opencode) | own Dockerfile (npm `@opencode/cli`) | `opencode`, `opencode.cmd` | `~/.config/opencode`, `~/.local/share/opencode` | provider keys in `auth.json` | `/connect` / auth.json | Planned |
+| OpenCode | [opencode](./opencode) | own Dockerfile (npm `@opencode/cli`) | `opencode`, `opencode.cmd` | `~/.config/opencode`, `~/.local/share/opencode` | provider keys in `auth.json` | `/connect` / auth.json | Available |
 | GitHub Copilot CLI | [github-copilot-cli](./github-copilot-cli) | own Dockerfile (npm `@github/copilot`) | `copilot`, `copilot.cmd` | `~/.copilot` | `COPILOT_GITHUB_TOKEN`, `GH_TOKEN`, `GITHUB_TOKEN` | `/login` (subscription) | Planned |
 | Claude Code | [claude-code](./claude-code) | own Dockerfile (native installer) | `claude`, `claude.cmd` | `~/.claude` (`CLAUDE_CONFIG_DIR`) | `ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN` | `/login` | Planned |
 | Codex CLI | [codex-cli](./codex-cli) | own Dockerfile (npm `@openai/codex`) | `codex`, `codex.cmd` | `~/.codex` | `OPENAI_API_KEY` | `codex login --device-auth` | Planned |

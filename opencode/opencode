@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+mkdir -p "${HOME}/.config/opencode" "${HOME}/.local/share/opencode"
+
+tty_args=()
+if [ -t 0 ]; then
+	tty_args=(--tty)
+fi
+
+exec docker \
+	--context default \
+	run \
+		--interactive \
+		"${tty_args[@]}" \
+		--rm \
+		--user "$(id -u):$(id -g)" \
+		--env HOME=/home/node \
+		--env TERM="${TERM:-xterm-256color}" \
+		--env COLORTERM="${COLORTERM:-truecolor}" \
+		--add-host host.docker.internal:host-gateway \
+		--volume "${HOME}/.config/opencode:/home/node/.config/opencode" \
+		--volume "${HOME}/.local/share/opencode:/home/node/.local/share/opencode" \
+		--volume "${PWD}:/workspace" \
+		--workdir /workspace \
+	opencode \
+	"$@"
