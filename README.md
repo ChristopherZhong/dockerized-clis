@@ -90,7 +90,7 @@ unknown yet, branch first.
 | Kilo Code | [kilo-cli](./kilo-cli) | own Dockerfile (npm `@kilocode/cli`) | `kilo`, `kilo.cmd` | `~/.config/kilo`, `~/.local/share/kilo`, `~/.gitconfig` (ro) | provider keys (e.g. `OPENROUTER_API_KEY`) | `/connect` | Available |
 | Cline | [cline-cli](./cline-cli) | own Dockerfile (npm `cline`) | `cline`, `cline.cmd` | `~/.cline`, `~/.gitconfig` (ro) | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `CLINE_API_KEY` | `cline auth` | Available |
 | Pi | [pi-cli](./pi-cli) | own Dockerfile (npm `@earendil-works/pi-coding-agent`) | `pi`, `pi.cmd` | `~/.pi/agent`, `~/.gitconfig` (ro) | provider keys | `/login` | Available |
-| Crush | [crush-cli](./crush-cli) | own Dockerfile (Go binary) | `crush`, `crush.cmd` | `~/.config/crush`, `~/.local/share/crush` | provider keys | in-TUI prompt / env | Planned |
+| Crush | [crush-cli](./crush-cli) | own Dockerfile (Go binary) | `crush`, `crush.cmd` | `~/.config/crush`, `~/.local/share/crush`, `~/.gitconfig` (ro) | provider keys | in-TUI prompt / env | Available |
 | DeepSeek Harness | [deepseek-harness](./deepseek-harness) | own Dockerfile (npm `@deepseek-ai/dsh`, Node 24) | `dsh`, `dsh.cmd` | `~/.dsh` | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | Web UI / headless profile | Planned |
 | Oh My Pi | [oh-my-pi](./oh-my-pi) | own Dockerfile (standalone binary, SHA-verified) | `omp`, `omp.cmd` | `~/.omp/agent` | provider keys / OAuth tokens | first-run setup, `/login` | Planned |
 | Grok Build | [grok-cli](./grok-cli) | own Dockerfile (x.ai installer, glibc) | `grok`, `grok.cmd` | `~/.grok` | `XAI_API_KEY` | `grok login --device-auth` | Planned |
