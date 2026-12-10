@@ -43,7 +43,6 @@ for var in GEMINI_API_KEY GOOGLE_API_KEY; do
 done
 
 exec docker \
-	--context default \
 	run \
 		--interactive \
 		"${tty_args[@]}" \
@@ -54,6 +53,5 @@ exec docker \
 		--volume "${HOME}/.gemini:/home/node/.gemini" \
 		"${gitconfig_mount[@]}" \
 		--volume "${PWD}:/workspace" \
-		--workdir /workspace \
 	gemini-cli \
 	"$@"

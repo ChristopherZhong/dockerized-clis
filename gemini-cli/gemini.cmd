@@ -9,7 +9,6 @@ IF EXIST "%userprofile%\.gitconfig\" (
 IF NOT EXIST "%userprofile%\.gitconfig" TYPE NUL > "%userprofile%\.gitconfig"
 
 docker ^
-	--context default ^
 	run ^
 		--interactive ^
 		--rm ^
@@ -20,6 +19,5 @@ docker ^
 		--volume %userprofile%\.gemini:/home/node/.gemini ^
 		--volume %userprofile%\.gitconfig:/home/node/.gitconfig:ro ^
 		--volume %cd%:/workspace ^
-		--workdir /workspace ^
 	gemini-cli ^
 	%*

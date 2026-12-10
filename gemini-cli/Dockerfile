@@ -8,7 +8,7 @@ FROM base AS build
 # renovate: datasource=npm depName=@google/gemini-cli
 ARG GEMINI_VERSION=0.73.0
 
-RUN apk add --no-cache bash ca-certificates curl
+RUN apk add --no-cache ca-certificates
 
 # Install to a prefix so the runtime stage copies only the CLI.
 RUN npm install -g --prefix /opt/gemini "@google/gemini-cli@${GEMINI_VERSION}"
