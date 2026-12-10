@@ -33,13 +33,18 @@ Markdown conversion; new agentic CLIs follow it:
 - **Directory layout**: `Dockerfile`, bash wrapper, `.cmd` twin, `README.md`
   (canonical build/run/auth details for that CLI; this file is the index).
 - **Image**: tag = directory name; CLI version pinned via a Renovate-annotated
-  `ARG <CLI>_VERSION`; Debian/Node slim base plus `git`, `bash`, `ripgrep`,
-  `curl`, `ca-certificates` (agents shell out); unprivileged `agent` user;
+  `ARG <CLI>_VERSION`; slim Alpine base where the upstream binary ships a musl
+  build (verified per CLI by building + smoke test), otherwise Debian slim;
+  plus `git`, `bash`, `ripgrep`, `curl`, `ca-certificates` (agents shell out).
+  Node-based images pin the base via a Renovate-annotated `NODE_VERSION` ARG
+  and use a two-stage build (builder installs to a prefix; runtime copies only
+  the CLI, with unused platform binaries pruned);
+  unprivileged user (the base image's `node` user, or created `agent`);
   CLI self-updaters disabled where supported — update by rebuilding (Renovate
   proposes version bumps). Bash/CMD examples in READMEs use exclusive
   `<details>` tabs (shared `name` per pair, Bash open by default) — the
   one-variant-visible grouping GitHub's Markdown sanitizer allows.
-- **Wrapper**: `docker --context default run --interactive --rm`, `--tty` only
+- **Wrapper**: `docker run --interactive --rm`, `--tty` only
   when stdin is a TTY (piped/headless runs work), `--user $(id -u):$(id -g)`
   so files written to the workspace are owned by you, not root; workspace at
   `/workspace`; secrets passed by env-var *name* only when set (never as
@@ -77,7 +82,7 @@ unknown yet, branch first.
 | Mermaid CLI | [mermaid-cli](./mermaid-cli) | upstream `minlag/mermaid-cli` | `mmdc` | none (`$PWD` → `/data`) | — | — | Legacy |
 | Node.js / npm | [nodejs](./nodejs) | upstream `node` image | `node`, `npm` (+`.cmd`) | none (`$PWD` → `/node`, `/npm`) | — | — | Legacy |
 | Stripe CLI | [stripe-cli](./stripe-cli) | upstream `stripe/stripe-cli` | `stripe`, `stripe.cmd` | `~/.config/stripe` → `/root/.config/stripe` | Stripe keys in config | `stripe login` | Legacy |
-| OpenCode | [opencode](./opencode) | own Dockerfile (npm `@opencode/cli`) | `opencode`, `opencode.cmd` | `~/.config/opencode`, `~/.local/share/opencode` | provider keys in `auth.json` | `/connect` / auth.json | Planned |
+| OpenCode | [opencode](./opencode) | own Dockerfile (npm `@opencode/cli`) | `opencode`, `opencode.cmd` | `~/.config/opencode`, `~/.local/share/opencode`, `~/.gitconfig` (ro) | provider keys in `auth.json` | `/connect` / auth.json | Available |
 | GitHub Copilot CLI | [github-copilot-cli](./github-copilot-cli) | own Dockerfile (npm `@github/copilot`) | `copilot`, `copilot.cmd` | `~/.copilot` | `COPILOT_GITHUB_TOKEN`, `GH_TOKEN`, `GITHUB_TOKEN` | `/login` (subscription) | Planned |
 | Claude Code | [claude-code](./claude-code) | own Dockerfile (native installer) | `claude`, `claude.cmd` | `~/.claude` (`CLAUDE_CONFIG_DIR`) | `ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN` | `/login` | Planned |
 | Codex CLI | [codex-cli](./codex-cli) | own Dockerfile (npm `@openai/codex`) | `codex`, `codex.cmd` | `~/.codex` | `OPENAI_API_KEY` | `codex login --device-auth` | Planned |
@@ -149,8 +154,8 @@ directory in the same PR that adds it.
 
 - **`docker: command not found` (WSL)**: use Docker Desktop interop or the
   `wslc.exe` equivalents above (`C:\Program Files\WSL\wslc.exe`).
-- **`--context default` errors**: wrappers use the `default` context like the
-  legacy dirs; adjust if your Docker context differs (`docker context ls`).
+- **Wrong daemon/context**: new wrappers respect your current Docker context
+  (`docker context ls`); legacy wrappers pin `--context default`.
 - **Git "dubious ownership"** inside containers: v2 wrappers run as your host
   UID, which avoids it; if it appears, `git config --global --add safe.directory /workspace`
   in the project, or check the `--user` mapping.
