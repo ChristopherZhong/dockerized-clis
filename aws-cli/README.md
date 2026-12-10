@@ -1,0 +1,43 @@
+# AWS Command Line Interface (CLI)
+
+https://aws.amazon.com/cli/
+
+## Using the AWS CLI
+
+Run the AWS CLI with the following command.
+
+Bash:
+
+```bash
+docker \
+	--context default \
+	run \
+		--interactive \
+		--rm \
+		--tty \
+		--volume "${HOME}/.aws:/root/.aws" \
+		--volume "${PWD}:/aws" \
+	amazon/aws-cli \
+	"$@"
+```
+
+CMD:
+
+```cmd
+@docker ^
+    --context default ^
+    run ^
+        --interactive ^
+        --rm ^
+        --tty ^
+        --volume %userprofile%\.aws:/root/.aws ^
+        --volume %cd%:/aws ^
+    amazon/aws-cli ^
+    %*
+```
+
+Or use the [aws](./aws) or [aws.cmd](./aws.cmd) script.
+
+```shell
+aws <command>
+```
