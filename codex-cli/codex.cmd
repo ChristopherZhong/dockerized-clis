@@ -14,7 +14,6 @@ docker ^
 		--interactive ^
 		--rm ^
 		--tty ^
-		--env HOME=/home/node ^
 		--env OPENAI_API_KEY ^
 		--add-host host.docker.internal:host-gateway ^
 		--volume %userprofile%\.codex:/home/node/.codex ^
