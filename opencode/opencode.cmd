@@ -15,7 +15,6 @@ docker ^
 		--interactive ^
 		--rm ^
 		--tty ^
-		--env HOME=/home/node ^
 		--add-host host.docker.internal:host-gateway ^
 		--volume %userprofile%\.config\opencode:/home/node/.config/opencode ^
 		--volume %userprofile%\.local\share\opencode:/home/node/.local/share/opencode ^

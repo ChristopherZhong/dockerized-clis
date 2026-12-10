@@ -39,7 +39,6 @@ exec docker \
 		"${tty_args[@]}" \
 		--rm \
 		--user "$(id -u):$(id -g)" \
-		--env HOME=/home/node \
 		--env TERM="${TERM:-xterm-256color}" \
 		--env COLORTERM="${COLORTERM:-truecolor}" \
 		--add-host host.docker.internal:host-gateway \
