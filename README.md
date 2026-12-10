@@ -83,7 +83,7 @@ unknown yet, branch first.
 | Node.js / npm | [nodejs](./nodejs) | upstream `node` image | `node`, `npm` (+`.cmd`) | none (`$PWD` → `/node`, `/npm`) | — | — | Legacy |
 | Stripe CLI | [stripe-cli](./stripe-cli) | upstream `stripe/stripe-cli` | `stripe`, `stripe.cmd` | `~/.config/stripe` → `/root/.config/stripe` | Stripe keys in config | `stripe login` | Legacy |
 | OpenCode | [opencode](./opencode) | own Dockerfile (npm `@opencode/cli`) | `opencode`, `opencode.cmd` | `~/.config/opencode`, `~/.local/share/opencode`, `~/.gitconfig` (ro) | provider keys in `auth.json` | `/connect` / auth.json | Available |
-| GitHub Copilot CLI | [github-copilot-cli](./github-copilot-cli) | own Dockerfile (npm `@github/copilot`) | `copilot`, `copilot.cmd` | `~/.copilot` | `COPILOT_GITHUB_TOKEN`, `GH_TOKEN`, `GITHUB_TOKEN` | `/login` (subscription) | Planned |
+| GitHub Copilot CLI | [github-copilot-cli](./github-copilot-cli) | own Dockerfile (npm `@github/copilot`) | `copilot`, `copilot.cmd` | `~/.copilot` | `COPILOT_GITHUB_TOKEN`, `GH_TOKEN`, `GITHUB_TOKEN` | `/login` (subscription) | Available |
 | Claude Code | [claude-code](./claude-code) | own Dockerfile (native installer) | `claude`, `claude.cmd` | `~/.claude` (`CLAUDE_CONFIG_DIR`) | `ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN` | `/login` | Planned |
 | Codex CLI | [codex-cli](./codex-cli) | own Dockerfile (npm `@openai/codex`) | `codex`, `codex.cmd` | `~/.codex` | `OPENAI_API_KEY` | `codex login --device-auth` | Planned |
 | Gemini CLI | [gemini-cli](./gemini-cli) | own Dockerfile (npm `@google/gemini-cli`) | `gemini`, `gemini.cmd` | `~/.gemini` | `GEMINI_API_KEY`, `GOOGLE_API_KEY` | `/login` OAuth | Planned |

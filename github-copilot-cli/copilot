@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+
+mkdir -p "${HOME}/.copilot"
+
+tty_args=()
+if [ -t 0 ]; then
+	tty_args=(--tty)
+fi
+
+env_args=(
+	--env HOME=/home/node
+	--env TERM="${TERM:-xterm-256color}"
+	--env COLORTERM="${COLORTERM:-truecolor}"
+)
+# Forward GitHub tokens only when actually set (checked in this precedence
+# order by Copilot CLI itself); never as arguments.
+for var in COPILOT_GITHUB_TOKEN GH_TOKEN GITHUB_TOKEN; do
+	if [ -n "${!var:-}" ]; then
+		env_args+=(--env "$var")
+	fi
+done
+
+exec docker \
+	--context default \
+	run \
+		--interactive \
+		"${tty_args[@]}" \
+		--rm \
+		--user "$(id -u):$(id -g)" \
+		"${env_args[@]}" \
+		--add-host host.docker.internal:host-gateway \
+		--volume "${HOME}/.copilot:/home/node/.copilot" \
+		--volume "${PWD}:/workspace" \
+		--workdir /workspace \
+	github-copilot-cli \
+	"$@"
