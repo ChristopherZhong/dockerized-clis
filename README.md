@@ -84,7 +84,7 @@ unknown yet, branch first.
 | Stripe CLI | [stripe-cli](./stripe-cli) | upstream `stripe/stripe-cli` | `stripe`, `stripe.cmd` | `~/.config/stripe` → `/root/.config/stripe` | Stripe keys in config | `stripe login` | Legacy |
 | OpenCode | [opencode](./opencode) | own Dockerfile (npm `@opencode/cli`) | `opencode`, `opencode.cmd` | `~/.config/opencode`, `~/.local/share/opencode`, `~/.gitconfig` (ro) | provider keys in `auth.json` | `/connect` / auth.json | Available |
 | GitHub Copilot CLI | [github-copilot-cli](./github-copilot-cli) | own Dockerfile (npm `@github/copilot`) | `copilot`, `copilot.cmd` | `~/.copilot`, `~/.gitconfig` (ro) | `COPILOT_GITHUB_TOKEN`, `GH_TOKEN`, `GITHUB_TOKEN` | `/login` (subscription) | Available |
-| Claude Code | [claude-code](./claude-code) | own Dockerfile (native installer) | `claude`, `claude.cmd` | `~/.claude` (`CLAUDE_CONFIG_DIR`) | `ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN` | `/login` | Planned |
+| Claude Code | [claude-code](./claude-code) | own Dockerfile (native installer) | `claude`, `claude.cmd` | `~/.claude` (`CLAUDE_CONFIG_DIR`) | `ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN` | `/login` | Available |
 | Codex CLI | [codex-cli](./codex-cli) | own Dockerfile (npm `@openai/codex`) | `codex`, `codex.cmd` | `~/.codex` | `OPENAI_API_KEY` | `codex login --device-auth` | Planned |
 | Gemini CLI | [gemini-cli](./gemini-cli) | own Dockerfile (npm `@google/gemini-cli`) | `gemini`, `gemini.cmd` | `~/.gemini` | `GEMINI_API_KEY`, `GOOGLE_API_KEY` | `/login` OAuth | Planned |
 | Kilo Code | [kilo-cli](./kilo-cli) | own Dockerfile (npm `@kilocode/cli`) | `kilo`, `kilo.cmd` | `~/.config/kilo`, `~/.local/share/kilo` | provider keys (e.g. `OPENROUTER_API_KEY`) | `/connect` | Planned |
