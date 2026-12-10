@@ -18,7 +18,8 @@ On this machine without a local Docker daemon:
 
 ## Run
 
-Bash — [codex](./codex):
+<details name="codex-shell" open>
+<summary><b>Bash</b></summary>
 
 ```shell
 codex <command>
@@ -28,11 +29,16 @@ codex
 codex exec "Run the tests and fix the first failure"
 ```
 
-CMD — [codex.cmd](./codex.cmd):
+</details>
+
+<details name="codex-shell">
+<summary><b>CMD</b></summary>
 
 ```cmd
 codex.cmd <command>
 ```
+
+</details>
 
 ## Config, state, and auth
 
