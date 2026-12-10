@@ -33,7 +33,6 @@ if [ -t 0 ]; then
 fi
 
 exec docker \
-	--context default \
 	run \
 		--interactive \
 		"${tty_args[@]}" \
@@ -46,6 +45,5 @@ exec docker \
 		--volume "${HOME}/.local/share/opencode:/home/node/.local/share/opencode" \
 		"${gitconfig_mount[@]}" \
 		--volume "${PWD}:/workspace" \
-		--workdir /workspace \
 	opencode \
 	"$@"

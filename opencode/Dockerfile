@@ -8,7 +8,7 @@ FROM base AS build
 # renovate: datasource=npm depName=@opencode/cli
 ARG OPENCODE_VERSION=2.5.1
 
-RUN apk add --no-cache bash ca-certificates curl
+RUN apk add --no-cache ca-certificates
 
 # Install to a prefix so the runtime stage copies only the CLI. The
 # postinstall hardlinks the selected platform binary into bin/; the nested

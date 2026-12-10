@@ -47,13 +47,13 @@ opencode.cmd <command>
 Equivalent `docker run` (Bash form):
 
 ```shell
-docker --context default run --interactive --rm --tty \
+docker run --interactive --rm --tty \
 	--user "$(id -u):$(id -g)" \
 	--env HOME=/home/node \
 	--add-host host.docker.internal:host-gateway \
 	--volume "${HOME}/.config/opencode:/home/node/.config/opencode" \
 	--volume "${HOME}/.local/share/opencode:/home/node/.local/share/opencode" \
-	--volume "${PWD}:/workspace" --workdir /workspace \
+	--volume "${PWD}:/workspace" \
 	opencode <command>
 ```
 
