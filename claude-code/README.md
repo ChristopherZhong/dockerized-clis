@@ -48,6 +48,7 @@ claude.cmd <command>
 | Host path | Container path | Contents |
 |---|---|---|
 | `~/.claude` | `/home/agent/.claude` (`CLAUDE_CONFIG_DIR`) | credentials, settings, session history |
+| `~/.gitconfig` (read-only) | `/home/agent/.gitconfig` | git identity — wrapper creates an empty host file if missing and stops if the path is not a file; wrappers preflight all mount sources and stop with a clear error rather than letting Docker create root-owned dirs. No `VOLUME` is declared. |
 | `$PWD` | `/workspace` | your project |
 
 `CLAUDE_CONFIG_DIR` is set in the image so `~/.claude.json` (account,
