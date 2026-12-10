@@ -8,7 +8,7 @@ FROM base AS build
 # renovate: datasource=npm depName=@openai/codex
 ARG CODEX_VERSION=0.175.0
 
-RUN apk add --no-cache bash ca-certificates curl
+RUN apk add --no-cache ca-certificates
 
 # No --allow-scripts here: @openai/codex ships its binary as an optional
 # platform dependency (no postinstall), and the flag makes npm skip it.
@@ -26,8 +26,7 @@ RUN ln -s /opt/codex/bin/codex /usr/local/bin/codex \
     && mkdir -p /home/node/.codex /workspace \
     && chown -R node:node /home/node/.codex /workspace
 
-ENV HOME=/home/node \
-    CODEX_HOME=/home/node/.codex
+ENV HOME=/home/node
 
 USER node
 WORKDIR /workspace

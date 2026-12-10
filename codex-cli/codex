@@ -43,7 +43,6 @@ for var in OPENAI_API_KEY; do
 done
 
 exec docker \
-	--context default \
 	run \
 		--interactive \
 		"${tty_args[@]}" \
@@ -54,6 +53,5 @@ exec docker \
 		--volume "${HOME}/.codex:/home/node/.codex" \
 		"${gitconfig_mount[@]}" \
 		--volume "${PWD}:/workspace" \
-		--workdir /workspace \
 	codex-cli \
 	"$@"
