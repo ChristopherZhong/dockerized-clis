@@ -1,7 +1,9 @@
 # renovate: datasource=docker depName=docker.io/library/node
-ARG NODE_VERSION=24.24-alpine3.24
+ARG NODE_VERSION=24.24.0
 
-FROM node:${NODE_VERSION} AS build
+FROM node:${NODE_VERSION}-alpine AS base
+
+FROM base AS build
 
 # renovate: datasource=npm depName=@opencode/cli
 ARG OPENCODE_VERSION=2.5.1
@@ -15,7 +17,7 @@ RUN apk add --no-cache bash ca-certificates curl
 RUN npm install -g --prefix /opt/opencode --allow-scripts=@opencode/cli "@opencode/cli@${OPENCODE_VERSION}" \
     && rm -rf /opt/opencode/lib/node_modules/@opencode/cli/node_modules/@opencode
 
-FROM node:${NODE_VERSION}
+FROM base
 
 RUN apk add --no-cache bash ca-certificates curl git ripgrep
 
