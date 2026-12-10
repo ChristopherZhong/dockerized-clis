@@ -20,7 +20,8 @@ On this machine without a local Docker daemon:
 
 ## Run
 
-Bash — [gemini](./gemini):
+<details name="gemini-shell" open>
+<summary><b>Bash</b></summary>
 
 ```shell
 gemini <command>
@@ -30,11 +31,16 @@ gemini
 gemini -p "Explain this repository"
 ```
 
-CMD — [gemini.cmd](./gemini.cmd):
+</details>
+
+<details name="gemini-shell">
+<summary><b>CMD</b></summary>
 
 ```cmd
 gemini.cmd <command>
 ```
+
+</details>
 
 ## Config, state, and auth
 
