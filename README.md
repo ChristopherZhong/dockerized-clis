@@ -35,7 +35,10 @@ Markdown conversion; new agentic CLIs follow it:
 - **Image**: tag = directory name; CLI version pinned via a Renovate-annotated
   `ARG <CLI>_VERSION`; slim Alpine base where the upstream binary ships a musl
   build (verified per CLI by building + smoke test), otherwise Debian slim;
-  plus `git`, `bash`, `ripgrep`, `curl`, `ca-certificates` (agents shell out);
+  plus `git`, `bash`, `ripgrep`, `curl`, `ca-certificates` (agents shell out).
+  Node-based images pin the base via a Renovate-annotated `NODE_VERSION` ARG
+  and use a two-stage build (builder installs to a prefix; runtime copies only
+  the CLI, with unused platform binaries pruned);
   unprivileged user (the base image's `node` user, or created `agent`);
   CLI self-updaters disabled where supported — update by rebuilding (Renovate
   proposes version bumps). Bash/CMD examples in READMEs use exclusive
