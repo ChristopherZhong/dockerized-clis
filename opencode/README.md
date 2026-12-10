@@ -22,7 +22,8 @@ To verify the image without a local Docker daemon on this machine, the
 
 ## Run
 
-Bash — [opencode](./opencode):
+<details name="opencode-shell" open>
+<summary><b>Bash</b></summary>
 
 ```shell
 opencode <command>
@@ -32,11 +33,16 @@ opencode
 opencode run "Run the tests and fix the first failure"
 ```
 
-CMD — [opencode.cmd](./opencode.cmd):
+</details>
+
+<details name="opencode-shell">
+<summary><b>CMD</b></summary>
 
 ```cmd
 opencode.cmd <command>
 ```
+
+</details>
 
 Equivalent `docker run` (Bash form):
 
