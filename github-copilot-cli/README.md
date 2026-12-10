@@ -20,7 +20,8 @@ verify the image.
 
 ## Run
 
-Bash — [copilot](./copilot):
+<details name="copilot-shell" open>
+<summary><b>Bash</b></summary>
 
 ```shell
 copilot <command>
@@ -28,11 +29,16 @@ copilot <command>
 copilot
 ```
 
-CMD — [copilot.cmd](./copilot.cmd):
+</details>
+
+<details name="copilot-shell">
+<summary><b>CMD</b></summary>
 
 ```cmd
 copilot.cmd <command>
 ```
+
+</details>
 
 ## Config, state, and auth
 
