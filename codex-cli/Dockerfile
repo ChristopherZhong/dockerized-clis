@@ -1,13 +1,11 @@
 # renovate: datasource=npm depName=@openai/codex
 ARG CODEX_VERSION=0.175.0
 
-FROM node:24-bookworm-slim
+FROM node:24-alpine
 
 ARG CODEX_VERSION
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl git ripgrep \
-    && rm -rf /var/lib/apt/lists/*
+RUN apk add --no-cache bash ca-certificates curl git ripgrep
 
 # No --allow-scripts here: @openai/codex ships its binary as an optional
 # platform dependency (no postinstall), and the flag makes npm skip it.
