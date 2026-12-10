@@ -45,6 +45,7 @@ codex.cmd <command>
 | Host path | Container path | Contents |
 |---|---|---|
 | `~/.codex` | `/home/node/.codex` (`CODEX_HOME`) | `config.toml`, `auth.json`, history/sessions |
+| `~/.gitconfig` (read-only) | `/home/node/.gitconfig` | git identity — wrapper creates an empty host file if missing and stops if the path is not a file; wrappers preflight all mount sources and stop with a clear error rather than letting Docker create root-owned dirs. No `VOLUME` is declared. |
 | `$PWD` | `/workspace` | your project |
 
 Authentication:
