@@ -88,7 +88,7 @@ unknown yet, branch first.
 | Codex CLI | [codex-cli](./codex-cli) | own Dockerfile (npm `@openai/codex`) | `codex`, `codex.cmd` | `~/.codex`, `~/.gitconfig` (ro) | `OPENAI_API_KEY` | `codex login --device-auth` | Available |
 | Gemini CLI | [gemini-cli](./gemini-cli) | own Dockerfile (npm `@google/gemini-cli`) | `gemini`, `gemini.cmd` | `~/.gemini`, `~/.gitconfig` (ro) | `GEMINI_API_KEY`, `GOOGLE_API_KEY` | `/login` OAuth | Available |
 | Kilo Code | [kilo-cli](./kilo-cli) | own Dockerfile (npm `@kilocode/cli`) | `kilo`, `kilo.cmd` | `~/.config/kilo`, `~/.local/share/kilo`, `~/.gitconfig` (ro) | provider keys (e.g. `OPENROUTER_API_KEY`) | `/connect` | Available |
-| Cline | [cline-cli](./cline-cli) | own Dockerfile (npm `cline`) | `cline`, `cline.cmd` | `~/.cline` | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `CLINE_API_KEY` | `cline auth` | Planned |
+| Cline | [cline-cli](./cline-cli) | own Dockerfile (npm `cline`) | `cline`, `cline.cmd` | `~/.cline`, `~/.gitconfig` (ro) | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `CLINE_API_KEY` | `cline auth` | Available |
 | Pi | [pi-cli](./pi-cli) | own Dockerfile (npm `@earendil-works/pi-coding-agent`) | `pi`, `pi.cmd` | `~/.pi/agent` | provider keys | `/login` | Planned |
 | Crush | [crush-cli](./crush-cli) | own Dockerfile (Go binary) | `crush`, `crush.cmd` | `~/.config/crush`, `~/.local/share/crush` | provider keys | in-TUI prompt / env | Planned |
 | DeepSeek Harness | [deepseek-harness](./deepseek-harness) | own Dockerfile (npm `@deepseek-ai/dsh`, Node 24) | `dsh`, `dsh.cmd` | `~/.dsh` | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | Web UI / headless profile | Planned |
