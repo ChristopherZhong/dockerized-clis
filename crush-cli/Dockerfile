@@ -2,7 +2,7 @@
 ARG GO_VERSION=1.27.4
 
 # renovate: datasource=docker depName=docker.io/library/alpine
-ARG ALPINE_VERSION=3.24.4
+ARG ALPINE_VERSION=3.25.0
 
 FROM golang:${GO_VERSION}-alpine AS build
 
